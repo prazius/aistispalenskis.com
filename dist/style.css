@@ -1,5 +1,11 @@
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("/assets/fonts/JetBrainsMono-Regular.woff2") format("woff2");
+    font-display:swap;
+}
+
 :root {
-    --font-mono: 'Courier New', Courier, monospace;
+    --font-mono: "JetBrains Mono", monospace;
     --mobile-font-size: 1em;
     --desktop-font-size: 0.9em;
 }
@@ -129,5 +135,17 @@ canvas#canvas_square
 {
     body {
         font-size: var(--mobile-font-size);
+    }
+    .container {
+    display: flex;
+    flex-direction: column;
+    max-width: 90vw;
+    }
+
+    .tab-buttons {
+    }
+
+    .tab-content {
+        position:inherit;
     }
 }

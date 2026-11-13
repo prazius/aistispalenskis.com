@@ -9,7 +9,7 @@
         <div class="container">
             <header>
                 <div class="myName">Aistis Palenskis</div>
-                <div class="myJob">Software Engineer, Game Developer.</div>
+                <div class="myJob">Software Developer</div>
             </header>
             <div class="tab-buttons">
 
@@ -29,30 +29,129 @@
                     <input type="text" id="liveInput" placeholder="type your name to see your face" maxlength="43">
                     <canvas id="canvas_square" width="300" height="300"></canvas>
                     <script type "text/javascript" src="canvas.js"></script>
-                </div>
+                </div> <!-- tab-content home -->
 
                 <!-- CV tab -->
                 <div class="tab-content" data-tab="cv">
-                   <div class="cv-item-header">Python, JS, Postgres Web Application to automate order processing and production documents for Dulwich Pantry.</div>
-                   <div class="cv-item-description"><p>Deliverables:</p>
-                       <ul>
-                           <li>Web interface for customers to send in orders</li>
-                           <li>Postgres database and a Python backend that processes orders into documents for production</li>
-                           <li>Admin website to view the orders, manage production, manage staff accounts, manage customers, products, labels, cooking and traceability documents</li>
-                           <li>Stock management and forecasting function based on previous production data</li>
-                           <li>Automatic confirmation email sending</li>
-                           <li>Secure paswordless auth</li>
-                       </ul>
+                    <div class="cv-item">
+                        <div class="cv-item-header">Dulwich Pantry — Freelance Full-Stack Developer</div>
+                        <div class="cv-item-subheader">FastAPI, PostgreSQL (Neon), JavaScript, Google Apps Script, Fly.io</div>
+                        <div class="cv-item-dates">2025–Present</div>
+                        <ul class="cv-text">
+                            <li>Designed, built and maintain an ordering and operations platform for a commercial food-production business, processing around 57 weekly orders from 36 customers and automating work previously requiring roughly one administrative role.</li>
+                            <li>Developed customer ordering, staff order management, production and packing sheets, labels, traceability, confirmation emails and PDF order imports.</li>
+                            <li>Implemented delivery-aware inventory processing, batch tracking, FIFO allocation and production forecasting to support kitchen planning.</li>
+                            <li>Replaced a Google Apps Script and spreadsheet workflow (June 2025–January 2026) with a FastAPI/PostgreSQL application (January 2026 onward), migrating live operations without downtime using parallel writes and synchronisation scripts.</li>
+                            <li>Added token-authenticated orders, rate limiting, idempotency safeguards, role-based permissions, WebAuthn staff login and security audit logging.</li>
+                            <li>Maintain staging and production deployments, Python permission tests, scripted database migrations and deployment safeguards while delivering new features for the business.</li>
+                        </ul>
+                    </div>
 
- 
-                </div>
+                    <div class="cv-item">
+                        <div class="cv-item-header">Dulwich Pantry — Freelance IT Support &amp; Systems Administration</div>
+                        <div class="cv-item-subheader">Microsoft 365, SharePoint, Linux, Incus, MeshAgent, scripting</div>
+                        <div class="cv-item-dates">May 2026–Present</div>
+                        <ul class="cv-text">
+                            <li>Provide periodic Microsoft 365 administration, SharePoint assistance and workstation support under a separate maintenance contract.</li>
+                            <li>Built a self-hosted remote support environment using an Incus container and MeshAgent, and wrote scripts to report disk health, crashes, system errors and critical updates for monthly review.</li>
+                            <li>Enforced multi-factor authentication for company accounts and investigated printer, network and workstation issues.</li>
+                        </ul>
+                    </div>
 
-                <!-- Things tab -->
+                    <div class="cv-item">
+                        <div class="cv-item-header">Massage Business <a target="_blank" href="https://www.holosterapias.com">Website</a> - Freelance Web Developer</div>
+                        <div class="cv-item-subheader">WordPress, custom CSS, visual design</div>
+                        <div class="cv-item-dates">July 2026</div>
+                        <ul class="cv-text">
+                            <li>Took over a partially completed WordPress website, audited poorly organised pages and widgets, and substantially redesigned the layouts and styling.</li>
+                            <li>Implemented custom CSS and transitions, completed the remaining pages, designed the business logo and delivered a finished live website.</li>
+                        </ul>
+                    </div>
+
+                    <div class="cv-item">
+                        <div class="cv-item-header">Photographer Portfolio <a target="_blank" href="https://georgiaatkinson.com">Website</a></div>
+                        <div class="cv-item-subheader">HTML, CSS, JavaScript, Decap CMS, GitHub, Netlify</div>
+                        <div class="cv-item-dates">June 2026</div>
+                        <ul class="cv-text">
+                            <li>Designed and built a responsive portfolio website from scratch with a customised CMS for a non-technical client.</li>
+                            <li>Created custom JavaScript widgets for visual collage editing with grid snapping, image cropping, custom font uploads and WOFF2 conversion, and configurable layouts and typography.</li>
+                            <li>Set up GitHub-backed publishing to Netlify so the client can independently manage galleries and site content within the CMS.</li>
+                        </ul>
+                    </div>
+                </div> <!-- .tab-content cv -->
+
                 <div class="tab-content" data-tab="things">
-                    Here go all the things I've built
-                </div>
-            </div>
-        </div>
+                    <div class="things-item">
+                        <div class="things-item-header">Untitled 2D Action Game</div>
+                        <div class="things-item-subheader">Godot, GDScript — in development</div>
+                        <ul class="things-text">
+                            <li>A local-multiplayer, 2D Soulslike fighting-game prototype made with my son, who creates the character artwork; I handle programming and animation.</li>
+                            <li>Built a shared combat architecture used by five characters, separating player/AI intent, action buffering, animation-driven gameplay events and combat state.</li>
+                            <li>Developed device-aware character selection for keyboard and gamepad users, plus reusable gameplay modules such as configurable flight.</li>
+                            <li>Working towards data-driven character and weapon additions, with longer-term ambitions for modding. Character selection and combat are playable; the full gameplay loop is not yet built.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">HowFar — Android Distance Tracker</div>
+                        <div class="things-item-subheader">Kotlin, Jetpack Compose, Android Location Services, SQLite</div>
+                        <ul class="things-text">
+                            <li>Built a GPS distance tracker while learning Kotlin and Android development.</li>
+                            <li>Uses an Android foreground service and location filtering to handle background tracking and reject inaccurate or implausible GPS readings.</li>
+                            <li>Stores completed activities locally, recording distance, duration and average speed; tested on a physical device with the screen locked.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">Sprite Processing Toolkit</div>
+                        <div class="things-item-subheader">Python, Pillow, Tkinter</div>
+                        <ul class="things-text">
+                            <li>Two desktop utilities that automate repetitive artwork preparation for my Godot game.</li>
+                            <li>A batch PNG trimmer removes unused transparent space; a sprite-sheet maker aligns animation frames using configurable anchors and exports sheets with live previews, spacing options and optional JSON metadata.</li>
+                            <li>Both are regular parts of my animation workflow; the sprite-sheet maker was my first Python GUI experiment.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">COSMIC Screen Picker</div>
+                        <div class="things-item-subheader">Python, curses, Linux</div>
+                        <ul class="things-text">
+                            <li>A terminal-based display configuration tool built as a curses experiment and now used daily in place of COSMIC's graphical controls.</li>
+                            <li>Enables and disables monitors, applies preset positions, previews commands and prevents disabling every display.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">Linux Temperature Monitor</div>
+                        <div class="things-item-subheader">Python, C, Linux sysfs, NVIDIA NVML</div>
+                        <ul class="things-text">
+                            <li>Built to check the thermals of a new GPU; includes a C monitoring exercise and a more extensive Python analyser.</li>
+                            <li>Samples CPU/GPU temperatures, logs CSV data and calculates percentiles, peak durations, temperature drift and overlapping thermal peaks.</li>
+                            <li>Renders terminal graphs using Unicode Braille characters.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">RPG Role Randomiser</div>
+                        <div class="things-item-subheader">C, POSIX terminal I/O, ANSI escape codes</div>
+                        <ul class="things-text">
+                            <li>A terminal role randomiser for themed hardcore runs in an RPG, assigning distinct character fantasies and equipment restrictions to up to four players.</li>
+                            <li>Written as a C exercise using raw keyboard input, an interactive terminal menu and Fisher–Yates shuffling.</li>
+                        </ul>
+                    </div>
+
+                    <div class="things-item">
+                        <div class="things-item-header">Silly Face Generator</div>
+                        <div class="things-item-subheader">JavaScript, HTML Canvas API</div>
+                        <ul class="things-text">
+                            <li>A playful homepage experiment that draws a face progressively as the visitor types, with each character changing a facial feature.</li>
+                            <li>Made while learning Canvas, using character-derived coordinates, Bézier curves, clipping masks and transformations.</li>
+                        </ul>
+                    </div>
+                </div> <!-- .tab-content things -->
+
+            </div> <!--.content -->
+        </div> <!-- .container -->
     </body>
     <script src=setupTabs.js></script>
     <script>
