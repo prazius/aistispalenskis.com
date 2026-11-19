@@ -31,8 +31,9 @@ header {
     grid-area: header;
     border: 1px solid;
     border-image: linear-gradient(to right, orange, white) 1;
-    padding:15px;
+    padding: 15px;
     margin: 5px;
+    margin-bottom: 1rem;
 }
 
 .myName {
@@ -168,6 +169,11 @@ button.things-img {
 
     vertical-align: center;
 }
+.code-block,
+.code-block code {
+    background: #eef5f6;
+}
+
 .code-block {
     height: 200px;
     overflow: auto;
@@ -178,6 +184,11 @@ button.things-img {
     max-width: 800px;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+.code-block-expanded,
+.code-block-expanded code {
+    background: #eef5f6;
 }
 
 .code-block-expanded {
@@ -209,6 +220,70 @@ canvas#canvas_square
     image-rendering: auto;
 }
 
+/* Things I've Built */
+.tab-content[data-tab="things"] {
+    gap: 1.25rem;
+    max-width: 900px;
+    padding-bottom: 3rem;
+}
+
+.things-item {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.15rem 1.35rem 1.1rem 1.5rem;
+    border: 1px solid rgba(0, 177, 217, 0.45);
+    border-left: 2px solid orange;
+    border-radius: 3px;
+    background: transparent;
+    box-shadow: 4px 4px rgba(100, 149, 237, 0.25);
+}
+
+.things-item-header {
+    color: orange;
+    font-size: 1.08em;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.things-item-subheader {
+    margin-top: 0.35rem;
+    color: #0089a8;
+    font-size: 0.82em;
+    line-height: 1.55;
+}
+
+.things-item .things-img {
+    display: inline-block;
+    vertical-align: top;
+    margin: 1rem 1rem 0 0;
+}
+
+.things-item .things-img-inactive,
+.things-item .things-img .code-block {
+    margin-left: 0;
+}
+
+.things-item .things-img .code-block {
+    margin-top: 0;
+}
+
+.things-text {
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    color: inherit;
+    line-height: 1.65;
+}
+
+.things-text li {
+    margin: 0.55rem 0;
+    padding-left: 0.25rem;
+}
+
+.things-text li::marker {
+    color: #00b1d9;
+}
+
 /* CV */
 .tab-content[data-tab="cv"] {
     gap: 1.25rem;
@@ -222,9 +297,9 @@ canvas#canvas_square
     box-sizing: border-box;
     padding: 1.15rem 1.35rem 1.1rem 1.5rem;
     border: 1px solid rgba(0, 177, 217, 0.45);
-    border-left: 4px solid orange;
+    border-left: 2px solid orange;
     border-radius: 3px;
-    background: linear-gradient(135deg, rgba(255, 225, 92, 0.08), rgba(0, 177, 217, 0.035));
+    background: transparent;
     box-shadow: 4px 4px rgba(100, 149, 237, 0.25);
 }
 
@@ -283,6 +358,22 @@ canvas#canvas_square
     color: #00b1d9;
 }
 
+/* Use the full viewport for the card-based sections on desktop. */
+@media (min-width: 769px) {
+    .tab-content[data-tab="cv"],
+    .tab-content[data-tab="things"] {
+        left: calc(70vw / 11 + 30px);
+        width: calc(100vw - (70vw / 11) - 80px);
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .cv-item,
+    .things-item {
+        width: 100%;
+    }
+}
+
 @media (max-width: 768px)
 {
     body {
@@ -306,6 +397,20 @@ canvas#canvas_square
     }
 
     .cv-item-header {
+        max-width: 100%;
+    }
+
+    .cv-item,
+    .things-item {
+        padding: 1rem;
+    }
+
+    .things-item .things-img {
+        max-width: 100%;
+        margin-right: 0.5rem;
+    }
+
+    .things-item .code-block {
         max-width: 100%;
     }
 
