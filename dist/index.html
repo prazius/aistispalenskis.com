@@ -2,6 +2,9 @@
 <html>
     <head>
         <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/default.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
+<script src="gdscript.min.js"></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
@@ -59,7 +62,7 @@
                     </div>
 
                     <div class="cv-item">
-                        <div class="cv-item-header">Massage Business <a target="_blank" href="https://www.holosterapias.com">Website</a> - Freelance Web Developer</div>
+                        <div class="cv-item-header">Massage Business <a target="_blank" href="https://www.holosterapias.com">Website</a> — Freelance Web Developer</div>
                         <div class="cv-item-subheader">WordPress, custom CSS, visual design</div>
                         <div class="cv-item-dates">July 2026</div>
                         <ul class="cv-text">
@@ -69,7 +72,7 @@
                     </div>
 
                     <div class="cv-item">
-                        <div class="cv-item-header">Photographer Portfolio <a target="_blank" href="https://georgiaatkinson.com">Website</a></div>
+                        <div class="cv-item-header">Photographer Portfolio <a target="_blank" href="https://georgiaatkinson.com">Website</a> — Freelance Web Developer</div>
                         <div class="cv-item-subheader">HTML, CSS, JavaScript, Decap CMS, GitHub, Netlify</div>
                         <div class="cv-item-dates">June 2026</div>
                         <ul class="cv-text">
@@ -83,7 +86,14 @@
                 <div class="tab-content" data-tab="things">
                     <div class="things-item">
                         <div class="things-item-header">Untitled 2D Action Game</div>
+                        
                         <div class="things-item-subheader">Godot, GDScript — in development</div>
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/the_fire_breather.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-gdscript" data-src="assets/code/char_sel_input.gd"></code></pre>
+                        </button>
                         <ul class="things-text">
                             <li>A local-multiplayer, 2D Soulslike fighting-game prototype made with my son, who creates the character artwork; I handle programming and animation.</li>
                             <li>Built a shared combat architecture used by five characters, separating player/AI intent, action buffering, animation-driven gameplay events and combat state.</li>
@@ -91,10 +101,17 @@
                             <li>Working towards data-driven character and weapon additions, with longer-term ambitions for modding. Character selection and combat are playable; the full gameplay loop is not yet built.</li>
                         </ul>
                     </div>
-
                     <div class="things-item">
                         <div class="things-item-header">HowFar — Android Distance Tracker</div>
                         <div class="things-item-subheader">Kotlin, Jetpack Compose, Android Location Services, SQLite</div>
+                        
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/howfar_screenshot.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-kt" data-src="assets/code/MainActivity.kt"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>Built a GPS distance tracker while learning Kotlin and Android development.</li>
                             <li>Uses an Android foreground service and location filtering to handle background tracking and reject inaccurate or implausible GPS readings.</li>
@@ -105,6 +122,14 @@
                     <div class="things-item">
                         <div class="things-item-header">Sprite Processing Toolkit</div>
                         <div class="things-item-subheader">Python, Pillow, Tkinter</div>
+                        
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/spritesheet_maker_screenshot.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-py" data-src="assets/code/spritesheet_gui.py"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>Two desktop utilities that automate repetitive artwork preparation for my Godot game.</li>
                             <li>A batch PNG trimmer removes unused transparent space; a sprite-sheet maker aligns animation frames using configurable anchors and exports sheets with live previews, spacing options and optional JSON metadata.</li>
@@ -115,6 +140,14 @@
                     <div class="things-item">
                         <div class="things-item-header">COSMIC Screen Picker</div>
                         <div class="things-item-subheader">Python, curses, Linux</div>
+                        
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/cosmic_randr_screenshot.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-py" data-src="assets/code/screen-picker.py"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>A terminal-based display configuration tool built as a curses experiment and now used daily in place of COSMIC's graphical controls.</li>
                             <li>Enables and disables monitors, applies preset positions, previews commands and prevents disabling every display.</li>
@@ -124,6 +157,14 @@
                     <div class="things-item">
                         <div class="things-item-header">Linux Temperature Monitor</div>
                         <div class="things-item-subheader">Python, C, Linux sysfs, NVIDIA NVML</div>
+                        
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/tempmon_screenshot.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-py" data-src="assets/code/tempmon.py"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>Built to check the thermals of a new GPU; includes a C monitoring exercise and a more extensive Python analyser.</li>
                             <li>Samples CPU/GPU temperatures, logs CSV data and calculates percentiles, peak durations, temperature drift and overlapping thermal peaks.</li>
@@ -134,6 +175,13 @@
                     <div class="things-item">
                         <div class="things-item-header">RPG Role Randomiser</div>
                         <div class="things-item-subheader">C, POSIX terminal I/O, ANSI escape codes</div>
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/reroller_screenshot.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-c" data-src="assets/code/roles2.c"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>A terminal role randomiser for themed hardcore runs in an RPG, assigning distinct character fantasies and equipment restrictions to up to four players.</li>
                             <li>Written as a C exercise using raw keyboard input, an interactive terminal menu and Fisher–Yates shuffling.</li>
@@ -143,6 +191,13 @@
                     <div class="things-item">
                         <div class="things-item-header">Silly Face Generator</div>
                         <div class="things-item-subheader">JavaScript, HTML Canvas API</div>
+                        <button type="button" class="things-img">
+                            <img class="screenshots things-img-inactive" src="assets/pics/face_generator_ss.png">
+                        </button>
+                        <button type="button" class="things-img">
+                            <pre class="code-block"><code class="language-js" data-src="assets/code/canvas.js"></code></pre>
+                        </button>
+
                         <ul class="things-text">
                             <li>A playful homepage experiment that draws a face progressively as the visitor types, with each character changing a facial feature.</li>
                             <li>Made while learning Canvas, using character-derived coordinates, Bézier curves, clipping masks and transformations.</li>
@@ -152,8 +207,11 @@
 
             </div> <!--.content -->
         </div> <!-- .container -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/languages/go.min.js"></script>
     </body>
     <script src=setupTabs.js></script>
+    <script src=imageFocus.js></script>
     <script>
         const reload = new EventSource("/__reload");
 

@@ -62,6 +62,7 @@ let skipDrawingNose = false;
 let skipDrawingEyebrows = false;
 let skipDrawingMouth = 0;
 let skipDrawingTeeth = false;
+let skipDrawingFace = false;
 
 function applyNoseClip()
 {
@@ -124,10 +125,50 @@ function draw()
         skipDrawingNose = true;
     }
 
-let leftEyebrowEndsCoords = [];
+    if (inputCount === 0 && skipDrawingFace === false)
+    {
+        // face
+        ctx.save();
+        ctx.resetTransform();
+        applyNoseClip();
+
+        let left = -40 + num0;
+        let right = 250 + num1;
+        let top = -40 + num2;
+        let bottom = 270 + num3;
+
+        ctx.beginPath();
+        ctx.moveTo(150, top);
+
+        // right forehead
+        ctx.bezierCurveTo(right, top, right, 60, right, 150);
+
+        // right cheek and jaw
+        ctx.bezierCurveTo(right, 240, 210, bottom, 150, bottom);
+
+        // left jaw and cheek
+        ctx.bezierCurveTo(70, bottom, left, 230, left, 150);
+
+        // left forehead
+        ctx.bezierCurveTo(left, 60, left, top, 150, top);
+
+        ctx.closePath();
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = colorCoords;
+        ctx.fill();
+
+//        ctx.lineWidth = 2;
+//        ctx.stroke();
+
+        ctx.restore();
+        skipDrawingFace = true;
+    }
+
+    let leftEyebrowEndsCoords = [];
 
     if (inputCount === 1 && skipDrawingEyebrows === false)
-    {
+{    
         // left eyebrow
         //
         eyebrowLeft = new Path2D();
@@ -319,9 +360,9 @@ let leftEyebrowEndsCoords = [];
         skipDrawingTeeth = true;
     }
 
-    ctx.closePath();
+//    ctx.closePath();
 
-    ctx.restore();
+//    ctx.restore();
    // ctx.fill();
 
 
@@ -341,6 +382,7 @@ function clear()
     skipDrawingEyebrows = false;
     skipDrawingMouth = 0;
     skipDrawingTeeth = false;
+    skipDrawingFace = false;
 }
 
 

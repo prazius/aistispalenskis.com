@@ -29,7 +29,8 @@ body {
 
 header {
     grid-area: header;
-    border: 1px solid orange;
+    border: 1px solid;
+    border-image: linear-gradient(to right, orange, white) 1;
     padding:15px;
     margin: 5px;
 }
@@ -46,6 +47,7 @@ header {
 .to-face {
     font-size:1.5em;
     color: #00b1d9;
+    margin-left: 10px;
 }
 
 .content {
@@ -125,27 +127,328 @@ header {
     outline: none;
 }
 
+button.things-img {
+    all: unset;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+button.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(40, 40, 40, 0.8);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    border: none;
+}
+
+button.expanded img {
+    width: auto;
+    height: auto;
+    max-width: 95vw;
+    max-height: 95vh;
+    object-fit: contain;
+}
+
+.things-img-inactive {
+    max-width: 150px;
+    max-height: 150px;
+    margin-left: 35px;
+}
+
+.things-img-active {
+    max-width: 600px;
+    max-height: 600px;
+    margin-left: 35px;
+}
+
+button.things-img {
+
+    vertical-align: center;
+}
+.code-block {
+    height: 200px;
+    overflow: auto;
+    cursor: pointer;
+    transition: height 0.2 ease;
+    font-size: 0.8em;
+    margin-left: 2vw;
+    max-width: 800px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.code-block-expanded {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 200px;
+    padding-top: 100px;
+    box-sizing: border-box;
+    z-index: 9999;
+background: rgba(40, 40, 40, 0.8);
+backdrop-filter: blur(4px);
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+
+.screenshots {
+    
+}
+
+
 canvas#canvas_square
 {
     /* border: 1px solid grey; */
     image-rendering: auto;
 }
 
+/* CV */
+.tab-content[data-tab="cv"] {
+    gap: 1.25rem;
+    max-width: 900px;
+    padding-bottom: 3rem;
+}
+
+.cv-item {
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1.15rem 1.35rem 1.1rem 1.5rem;
+    border: 1px solid rgba(0, 177, 217, 0.45);
+    border-left: 4px solid orange;
+    border-radius: 3px;
+    background: linear-gradient(135deg, rgba(255, 225, 92, 0.08), rgba(0, 177, 217, 0.035));
+    box-shadow: 4px 4px rgba(100, 149, 237, 0.25);
+}
+
+.cv-item-header {
+    max-width: calc(100% - 8rem);
+    color: orange;
+    font-size: 1.08em;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+.cv-item-header a {
+    color: #0089a8;
+    font-size: 0.85em;
+    font-weight: 700;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.cv-item-header a:hover {
+    color: orange;
+}
+
+.cv-item-subheader {
+    margin-top: 0.35rem;
+    padding-right: 8rem;
+    color: #0089a8;
+    font-size: 0.82em;
+    line-height: 1.55;
+}
+
+.cv-item-dates {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.25rem;
+    color: cornflowerblue;
+    font-size: 0.78em;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cv-text {
+    margin: 1rem 0 0;
+    padding-left: 1.2rem;
+    color: inherit;
+    line-height: 1.65;
+}
+
+.cv-text li {
+    margin: 0.55rem 0;
+    padding-left: 0.25rem;
+}
+
+.cv-text li::marker {
+    color: #00b1d9;
+}
+
 @media (max-width: 768px)
 {
     body {
         font-size: var(--mobile-font-size);
-    }
-    .container {
-    display: flex;
-    flex-direction: column;
-    max-width: 90vw;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
 
-    .tab-buttons {
+    .container {
+        display: flex;
+        flex-direction: column;
+        width: 90vw;
+        max-width: 90vw;
     }
 
     .tab-content {
-        position:inherit;
+        position: inherit;
+        width: 100%;
+        height: auto;
+    }
+
+    .cv-item-header {
+        max-width: 100%;
+    }
+
+    .cv-item-subheader {
+        padding-right: 0;
+    }
+
+    .cv-item-dates {
+        position: static;
+        margin-top: 0.65rem;
+        text-align: left;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px)
+{
+    body {
+        font-size: var(--mobile-font-size);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        width: 90vw;
+        max-width: 90vw;
+    }
+
+    .tab-content {
+        position: inherit;
+        width: 100%;
+        height: auto;
+    }
+
+    header,
+    .myName,
+    .myJob {
+        text-align: left;
+    }
+
+    header {
+        margin-left: 0;
+    }
+
+    .content {
+        padding: 1rem 0;
+        margin: 5px 0;
+    }
+
+    .tab-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .tab-btn,
+    .tab-btn-active {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 2.8rem;
+        height: auto;
+        margin: 0;
+        padding: 0.35rem 0.2rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .tab-content[data-tab="home"] {
+        align-items: center;
+        text-align: center;
+    }
+
+    .unicodeRow {
+        justify-content: center;
+    }
+
+    #liveInput {
+        box-sizing: border-box;
+        width: min(300px, 100%);
+    }
+
+    canvas#canvas_square {
+        width: min(300px, 100%);
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) and (orientation: portrait)
+{
+    header {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 5px 0;
+        text-align: center;
+    }
+
+    .myName {
+        font-size: 1.5em;
+    }
+
+    .tab-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+    }
+
+    .tab-btn,
+    .tab-btn-active {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 3.5rem;
+        height: auto;
+        margin: 0;
+        padding: 0.35rem 0.2rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .content {
+        padding: 1rem 0;
+        margin: 5px 0;
+    }
+
+    .tab-content[data-tab="home"] {
+        align-items: center;
+        text-align: center;
+    }
+
+    .unicodeRow {
+        justify-content: center;
+    }
+
+    #liveInput {
+        box-sizing: border-box;
+        width: min(300px, 100%);
+    }
+
+    canvas#canvas_square {
+        width: min(300px, 100%);
+        height: auto;
     }
 }
