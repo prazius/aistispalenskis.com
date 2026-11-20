@@ -358,7 +358,6 @@ canvas#canvas_square
     color: #00b1d9;
 }
 
-/* Use the full viewport for the card-based sections on desktop. */
 @media (min-width: 769px) {
     .tab-content[data-tab="cv"],
     .tab-content[data-tab="things"] {
@@ -381,6 +380,10 @@ canvas#canvas_square
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    header {
+        margin-bottom: 1rem;
     }
 
     .container {
@@ -455,6 +458,7 @@ canvas#canvas_square
 
     header {
         margin-left: 0;
+        margin-bottom: 1rem;
     }
 
     .content {
@@ -508,6 +512,7 @@ canvas#canvas_square
         width: 100%;
         margin: 5px 0;
         text-align: center;
+        margin-bottom: 1rem;
     }
 
     .myName {
