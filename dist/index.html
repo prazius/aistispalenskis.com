@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="style.css?v=home-layout-3">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/styles/default.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.12.0/highlight.min.js"></script>
 <script src="gdscript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
@@ -32,13 +33,101 @@
 <p class="home-intro">I value simplicity, reliability and thoughtful engineering over unnecessary complexity.</p>
 
 <p class="home-intro">This site is a collection of things I've built and learned along the way.</p>
-                    <div class="unicodeRow">
-                        <span class="keys">⌨ </span>
-                        <span class="to-face">↪  ツ</span>
+                    <section class="home-project" aria-labelledby="dulwich-pantry-heading">
+                        <div class="home-project-heading">
+                            <div class="home-project-label">Flagship project</div>
+                            <h1 class="home-project-title" id="dulwich-pantry-heading">Dulwich Pantry — Ordering &amp; Operations Platform</h1>
+                            <div class="things-item-subheader">FastAPI, PostgreSQL, JavaScript, Google Apps Script, Fly.io</div>
+                            <p class="home-project-intro">A production system for customer ordering, delivery planning, stock management and kitchen operations. These screens show some of the less glamorous but more useful parts of it.</p>
+                        </div>
+
+                        <div class="home-screenshot-grid">
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Active Orders Dashboard</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Active Orders Dashboard screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/active-orders-dashboard-1.png" alt="Active orders dashboard showing upcoming delivery dates and recent orders">
+                                </button>
+                                <p class="home-screenshot-explanation">This is the main screen for keeping track of upcoming deliveries. It shows the open delivery dates, how many orders each date has, archive buttons, and a short list of recent orders with customer names and order numbers. I built it to replace the old spreadsheet-style way of finding orders. The page loads both panels together, retries briefly when needed, and keeps the queries bounded so it does not try to load half the order history every time.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Product Catalogue</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Product Catalogue screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/product-catalogue.png" alt="Product catalogue grouped by category">
+                                </button>
+                                <p class="home-screenshot-explanation">This is where products, categories, SKUs and label information are managed. Products are grouped by category, and staff can add, edit, archive and save them from one screen. The tricky part was not breaking existing orders and stock records when product details changed, so SKUs and historical references had to be treated carefully.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Customer Verification</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Customer Verification screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/customer-verification.png" alt="Customer verification screen with QR code and approval controls">
+                                </button>
+                                <p class="home-screenshot-explanation">This screen appears before sensitive customer-management actions. A staff member scans the QR code with a phone, approves the request using an existing passkey, and the desktop session is then allowed to continue. The flow has to identify the right staff member, match the desktop code, and expire if it is left hanging; the customer section also has its own shorter verification window.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Customer Label Rules</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Customer Label Rules screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/customer-label-rules.png" alt="Customer label rules configuration screen">
+                                </button>
+                                <p class="home-screenshot-explanation">This screen contains the rules used to decide how many labels each customer order needs. Rules can apply to everyone, a particular customer or a customer group, and can target products or categories. This replaced a collection of hard-coded exceptions. The biggest problem was customer-specific rules leaking into other customers' orders when they bought the same product; the fix was to apply the customer filter before counting the labels.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Standing Orders</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Standing Orders screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/standing-orders.png" alt="Standing orders screen for recurring Tuesday and Friday deliveries">
+                                </button>
+                                <p class="home-screenshot-explanation">This screen lets staff set up recurring Tuesday and Friday orders. A customer is selected on the left, then products, quantities and delivery days are entered on the right. These are not just copied into a separate list: changes are turned into normal order snapshots and stock work, so standing orders use the same process as ordinary orders. Cancellations and edits are more complicated because old orders and stock movements must not simply be overwritten.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Stock Management</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Stock Management screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/stock-management.png" alt="Stock management overview showing products, SKUs and quantities">
+                                </button>
+                                <p class="home-screenshot-explanation">This is the stock overview. It shows the managed products, their SKUs and the current available quantities, with links to batches, receipts, settings and forecasting. The aim was to move stock tracking out of spreadsheets and into the database, where changes can be followed properly. Stock changes are processed through recorded work items rather than being mixed directly into the order form submission.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Whole Order</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Whole Order screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/whole-order.png" alt="Detailed order view for one delivery date">
+                                </button>
+                                <p class="home-screenshot-explanation">This is the detailed view for one delivery date. Staff can see each customer's order, edit items, send a confirmation, cancel or delete where allowed, and leave an internal note. I built this so staff could correct an order without losing the original history. Edits create a new version rather than silently changing the old one, and the stock worker reverses the previous stock allocation before applying the replacement, even when two people have the same order open.</p>
+                            </article>
+
+                            <article class="things-item home-screenshot-card">
+                                <div class="things-item-header">Bayley &amp; Sage Import</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Bayley and Sage import screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/bayley-sage-import.png" alt="Bayley and Sage PDF import screen">
+                                </button>
+                                <p class="home-screenshot-explanation">This starts the Bayley &amp; Sage PDF import process. PDFs are selected and read in the browser, then supplier descriptions can be mapped to products and quantity multipliers can be saved for later imports. The point was to avoid typing the same supplier orders into the system repeatedly. The browser checks files before parsing them, and the backend receives only cleaned-up order data rather than the original files.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <div class="face-generator-stage">
+                        <button type="button" class="t-glass-btn face-generator-toggle" aria-expanded="false" aria-controls="face-generator">
+                            <span class="t-glow"></span>
+                            <span class="t-text">Try the silly face generator</span>
+                            <svg class="t-border-svg" width="100%" height="100%" aria-hidden="true">
+                                <rect class="t-border-rect" x="0" y="0" width="100%" height="100%" rx="24" ry="24" vector-effect="non-scaling-stroke"></rect>
+                            </svg>
+                        </button>
+
+                        <section class="face-generator" id="face-generator" aria-labelledby="face-generator-heading" hidden>
+                        <h2 id="face-generator-heading">Silly Face Generator</h2>
+                        <div class="unicodeRow">
+                            <span class="keys">⌨ </span>
+                            <span class="to-face">↪  ツ</span>
+                        </div>
+                        <input type="text" id="liveInput" placeholder="type your name to see your face" maxlength="43">
+                        <canvas id="canvas_square" width="300" height="300"></canvas>
+                            <script type="text/javascript" src="canvas.js"></script>
+                        </section>
                     </div>
-                    <input type="text" id="liveInput" placeholder="type your name to see your face" maxlength="43">
-                    <canvas id="canvas_square" width="300" height="300"></canvas>
-                    <script type="text/javascript" src="canvas.js"></script>
                 </div> <!-- tab-content home -->
 
                 <!-- CV tab -->
@@ -220,6 +309,7 @@
     </body>
     <script src=setupTabs.js></script>
     <script src=imageFocus.js></script>
+    <script src="faceToggle.js?v=4"></script>
     <script>
         const reload = new EventSource("/__reload");
 
