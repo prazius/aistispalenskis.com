@@ -26,13 +26,9 @@
 
                 <!-- home tab -->
                 <div class="tab-content tab-content-active" data-tab="home">
-                    <p class="home-intro">I'm Aistis, a software developer who enjoys solving practical problems and understanding how things work.</p>
+                    <p class="home-intro">I built and maintain a production ordering and operations platform for a commercial food business, replacing roughly one administrative role's worth of spreadsheet and manual work. It processes around 57 weekly orders from 36 customers and supports ordering, delivery planning, stock control and kitchen operations.</p>
 
-<p class="home-intro">My work ranges from production systems and business tools to Linux utilities, low-level experiments and the occasional game.</p>
-
-<p class="home-intro">I value simplicity, reliability and thoughtful engineering over unnecessary complexity.</p>
-
-<p class="home-intro">This site is a collection of things I've built and learned along the way.</p>
+<p class="home-intro">I enjoy solving practical problems where reliability matters more than novelty. This site covers that platform, alongside smaller tools, Linux utilities, low-level experiments and games.</p>
                     <section class="home-project" aria-labelledby="dulwich-pantry-heading">
                         <div class="home-project-heading">
                             <div class="home-project-label">Flagship project</div>
@@ -47,7 +43,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Active Orders Dashboard screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/active-orders-dashboard-1.png" alt="Active orders dashboard showing upcoming delivery dates and recent orders">
                                 </button>
-                                <p class="home-screenshot-explanation">This is the main screen for keeping track of upcoming deliveries. It shows the open delivery dates, how many orders each date has, archive buttons, and a short list of recent orders with customer names and order numbers. I built it to replace the old spreadsheet-style way of finding orders. The page loads both panels together, retries briefly when needed, and keeps the queries bounded so it does not try to load half the order history every time.</p>
+                                <p class="home-screenshot-lead">Replacing spreadsheet-based order tracking had to make delivery planning faster without making it less reliable.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Shows open delivery dates, order counts, archive controls and recent orders.</li>
+                                    <li>Replaces spreadsheet-style order finding with one view for staff.</li>
+                                    <li>Loads both panels together, retries briefly and keeps queries bounded.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -55,7 +56,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Product Catalogue screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/product-catalogue.png" alt="Product catalogue grouped by category">
                                 </button>
-                                <p class="home-screenshot-explanation">This is where products, categories, SKUs and label information are managed. Products are grouped by category, and staff can add, edit, archive and save them from one screen. The tricky part was not breaking existing orders and stock records when product details changed, so SKUs and historical references had to be treated carefully.</p>
+                                <p class="home-screenshot-lead">Product data had to change without breaking existing orders, stock records or historical references.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Groups products by category with SKU and label information.</li>
+                                    <li>Lets staff add, edit, archive and save products from one screen.</li>
+                                    <li>Preserves existing order and stock history when details change.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -63,7 +69,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Customer Verification screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/customer-verification.png" alt="Customer verification screen with QR code and approval controls">
                                 </button>
-                                <p class="home-screenshot-explanation">This screen appears before sensitive customer-management actions. A staff member scans the QR code with a phone, approves the request using an existing passkey, and the desktop session is then allowed to continue. The flow has to identify the right staff member, match the desktop code, and expire if it is left hanging; the customer section also has its own shorter verification window.</p>
+                                <p class="home-screenshot-lead">Sensitive actions needed secure approval across a desktop session and a staff member's phone.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Staff scan a QR code and approve the request with an existing passkey.</li>
+                                    <li>Matches the staff member to the correct desktop request.</li>
+                                    <li>Expires unattended requests, with a shorter window for customer access.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -71,7 +82,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Customer Label Rules screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/customer-label-rules.png" alt="Customer label rules configuration screen">
                                 </button>
-                                <p class="home-screenshot-explanation">This screen contains the rules used to decide how many labels each customer order needs. Rules can apply to everyone, a particular customer or a customer group, and can target products or categories. This replaced a collection of hard-coded exceptions. The biggest problem was customer-specific rules leaking into other customers' orders when they bought the same product; the fix was to apply the customer filter before counting the labels.</p>
+                                <p class="home-screenshot-lead">Customer-specific rules had to apply precisely without affecting other customers' orders.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Applies rules to everyone, customers, groups, products or categories.</li>
+                                    <li>Replaces a collection of hard-coded exceptions.</li>
+                                    <li>Filters by customer before counting labels, so rules do not leak.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -79,7 +95,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Standing Orders screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/standing-orders.png" alt="Standing orders screen for recurring Tuesday and Friday deliveries">
                                 </button>
-                                <p class="home-screenshot-explanation">This screen lets staff set up recurring Tuesday and Friday orders. A customer is selected on the left, then products, quantities and delivery days are entered on the right. These are not just copied into a separate list: changes are turned into normal order snapshots and stock work, so standing orders use the same process as ordinary orders. Cancellations and edits are more complicated because old orders and stock movements must not simply be overwritten.</p>
+                                <p class="home-screenshot-lead">Recurring orders had to use the same order and stock workflows without losing historical accuracy.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Sets recurring orders by customer, product, quantity and delivery day.</li>
+                                    <li>Creates normal order snapshots and stock work rather than a separate process.</li>
+                                    <li>Handles edits and cancellations without overwriting old orders or stock movements.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -87,7 +108,12 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Stock Management screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/stock-management.png" alt="Stock management overview showing products, SKUs and quantities">
                                 </button>
-                                <p class="home-screenshot-explanation">This is the stock overview. It shows the managed products, their SKUs and the current available quantities, with links to batches, receipts, settings and forecasting. The aim was to move stock tracking out of spreadsheets and into the database, where changes can be followed properly. Stock changes are processed through recorded work items rather than being mixed directly into the order form submission.</p>
+                                <p class="home-screenshot-lead">Stock control moved out of spreadsheets into a traceable database workflow.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Shows products, SKUs, available quantities, batches, receipts and forecasting.</li>
+                                    <li>Moves stock tracking from spreadsheets into the database.</li>
+                                    <li>Records stock changes as work items instead of mixing them into order submission.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
@@ -95,15 +121,25 @@
                                 <button type="button" class="things-img home-screenshot-button" aria-label="Expand Whole Order screenshot">
                                     <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/whole-order.png" alt="Detailed order view for one delivery date">
                                 </button>
-                                <p class="home-screenshot-explanation">This is the detailed view for one delivery date. Staff can see each customer's order, edit items, send a confirmation, cancel or delete where allowed, and leave an internal note. I built this so staff could correct an order without losing the original history. Edits create a new version rather than silently changing the old one, and the stock worker reverses the previous stock allocation before applying the replacement, even when two people have the same order open.</p>
+                                <p class="home-screenshot-lead">Staff needed to correct orders without silently rewriting history or corrupting stock allocations.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Lets staff view, edit, confirm, cancel or delete orders where allowed.</li>
+                                    <li>Creates a new version for edits instead of silently changing history.</li>
+                                    <li>Reverses old stock allocation before applying replacements, including concurrent edits.</li>
+                                </ul>
                             </article>
 
                             <article class="things-item home-screenshot-card">
-                                <div class="things-item-header">Bayley &amp; Sage Import</div>
-                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand Bayley and Sage import screenshot">
-                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/bayley-sage-import.png" alt="Bayley and Sage PDF import screen">
+                                <div class="things-item-header">PDF Order Import</div>
+                                <button type="button" class="things-img home-screenshot-button" aria-label="Expand PDF order import screenshot">
+                                    <img class="screenshots things-img-inactive" src="assets/pics/dp_screenshots/bayley-sage-import.png" alt="PDF order import screen">
                                 </button>
-                                <p class="home-screenshot-explanation">This starts the Bayley &amp; Sage PDF import process. PDFs are selected and read in the browser, then supplier descriptions can be mapped to products and quantity multipliers can be saved for later imports. The point was to avoid typing the same supplier orders into the system repeatedly. The browser checks files before parsing them, and the backend receives only cleaned-up order data rather than the original files.</p>
+                                <p class="home-screenshot-lead">Automating PDF order imports had to remove repetitive data entry without allowing messy source data into the system.</p>
+                                <ul class="home-screenshot-points">
+                                    <li>Selects and reads PDFs in the browser.</li>
+                                    <li>Maps product descriptions and saves quantity multipliers for later imports.</li>
+                                    <li>Validates files in the browser and sends cleaned order data to the backend.</li>
+                                </ul>
                             </article>
                         </div>
                     </section>
