@@ -12,6 +12,19 @@ let num3;
 // ctx.translate(150,150);
 let colorCoords = ``;
 
+let mouthX = -100;
+let mouthY = 140;
+
+let nosePath = null;
+let eyebrow = null;
+
+let skipDrawingNose = false;
+let skipDrawingEyebrows = false;
+let skipDrawingMouth = 0;
+let skipDrawingTeeth = false;
+let skipDrawingFace = false;
+
+
 const liveInput = document.getElementById("liveInput");
 liveInput.addEventListener("input", (e) =>
     {
@@ -32,12 +45,36 @@ liveInput.addEventListener("input", (e) =>
 
             // console.log(coords, num0, num1, num2);
 
-            colorCoords = `rgba(${num0}, ${num1}, ${num2}, 0.35)`;
+            colorCoords = `rgba(${num0}, ${num1}, ${num2}, 0.55)`;
             ctx.beginPath()
-
-
-            draw();
-            inputCount = (inputCount + 1) % 6;
+            if (inputCount === 0)
+            {
+                drawNose()
+                drawFace()
+            }
+            if (inputCount === 1)
+            {
+                drawLeftEyebrow()
+                drawRightEyebrow()
+            }
+            if (inputCount === 2)
+            {
+                drawLeftEye()
+                drawRightEye()
+            }
+            if (inputCount === 3)
+            {
+                drawMouth()
+                drawTeeth()
+            }
+            if (inputCount > 3)
+            {
+                drawLeftEye()
+                drawRightEye()
+            }
+            inputCount += 1;
+            //inputCount = (inputCount + 1) % 5;
+            console.log(inputCount);
         }
         else
         {
@@ -45,24 +82,6 @@ liveInput.addEventListener("input", (e) =>
             inputCount = 0;
         }
     });
-
-
-// const colorCoords = `rgb(${coords[0]} ${coords[1]} ${coords[2]} / 15%)`;
-
-
-
-
-let mouthX = -100;
-let mouthY = 140;
-
-let nosePath = null;
-let eyebrow = null;
-
-let skipDrawingNose = false;
-let skipDrawingEyebrows = false;
-let skipDrawingMouth = 0;
-let skipDrawingTeeth = false;
-let skipDrawingFace = false;
 
 function applyNoseClip()
 {
@@ -104,73 +123,67 @@ function applyRightEyebrowMask()
     // ctx.stroke(mask); // debug stroke
 }
 
-function draw()
+function drawNose()
 {
-    if (inputCount === 0 && skipDrawingNose === false)
-    {
-        // nose
-        //
-        nosePath = new Path2D(); //new path for mask
-        nosePath.moveTo(150,110);
-        nosePath.bezierCurveTo(coords[2],150,coords[1],150,coords[0]*2,200);
-        nosePath.bezierCurveTo(200,200,200,200,150,Math.max(num3*2,180));
-        nosePath.closePath();
-        ctx.save();
-        ctx.resetTransform();
-        ctx.lineWidth = 4;
-        // ctx.fillStyle = "rgb(200,0,0,100%)";
-        ctx.stroke(nosePath);
-        // ctx.fill(nosePath);
-        ctx.restore();
-        skipDrawingNose = true;
-    }
+    nosePath = new Path2D(); //new path for mask
+    nosePath.moveTo(150,110);
+    nosePath.bezierCurveTo(coords[2],150,coords[1],150,coords[0]*2,200);
+    nosePath.bezierCurveTo(200,200,200,200,150,Math.max(num3*2,180));
+    nosePath.closePath();
+    ctx.save();
+    ctx.resetTransform();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = `rgba(${num2}, ${num1}, ${num0}, 0.55)`;
+    ctx.fillStyle = `rgba(${num2}, ${num1}, ${num0}, 0.55)`;
+    ctx.stroke(nosePath);
+    ctx.fill(nosePath);
+    ctx.restore();
+    skipDrawingNose = true;
 
-    if (inputCount === 0 && skipDrawingFace === false)
-    {
-        // face
-        ctx.save();
-        ctx.resetTransform();
-        applyNoseClip();
+}
 
-        let left = -40 + num0;
-        let right = 250 + num1;
-        let top = -40 + num2;
-        let bottom = 270 + num3;
+function drawFace()
+{
+    ctx.save();
+    ctx.resetTransform();
+    applyNoseClip();
 
-        ctx.beginPath();
-        ctx.moveTo(150, top);
+    let left = -40 + num0;
+    let right = 250 + num1;
+    let top = -40 + num2;
+    let bottom = 270 + num3;
 
-        // right forehead
-        ctx.bezierCurveTo(right, top, right, 60, right, 150);
+    ctx.beginPath();
+    ctx.moveTo(150, top);
 
-        // right cheek and jaw
-        ctx.bezierCurveTo(right, 240, 210, bottom, 150, bottom);
+    // right forehead
+    ctx.bezierCurveTo(right, top, right, 60, right, 150);
 
-        // left jaw and cheek
-        ctx.bezierCurveTo(70, bottom, left, 230, left, 150);
+    // right cheek and jaw
+    ctx.bezierCurveTo(right, 240, 210, bottom, 150, bottom);
 
-        // left forehead
-        ctx.bezierCurveTo(left, 60, left, top, 150, top);
+    // left jaw and cheek
+    ctx.bezierCurveTo(70, bottom, left, 230, left, 150);
 
-        ctx.closePath();
+    // left forehead
+    ctx.bezierCurveTo(left, 60, left, top, 150, top);
 
-        ctx.globalCompositeOperation = "source-over";
-        ctx.fillStyle = colorCoords;
-        ctx.fill();
+    ctx.closePath();
 
-//        ctx.lineWidth = 2;
-//        ctx.stroke();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = colorCoords;
+    ctx.fill();
 
-        ctx.restore();
-        skipDrawingFace = true;
-    }
+    //        ctx.lineWidth = 2;
+    //        ctx.stroke();
 
-    let leftEyebrowEndsCoords = [];
+    ctx.restore();
+    skipDrawingFace = true;
 
-    if (inputCount === 1 && skipDrawingEyebrows === false)
-{    
-        // left eyebrow
-        //
+}
+
+function drawLeftEyebrow()
+{
         eyebrowLeft = new Path2D();
 
         ctx.save();
@@ -194,12 +207,11 @@ function draw()
         ctx.stroke(eyebrowLeft);
         ctx.restore();
         // skipDrawingEyebrows = true;
-    }
 
-    if (inputCount === 1 && skipDrawingEyebrows === false)
-    {
-        // left eyebrow
-        //
+}
+
+function drawRightEyebrow()
+{
         eyebrowRight = new Path2D();
 
         ctx.save();
@@ -220,12 +232,10 @@ function draw()
         ctx.stroke(eyebrowRight);
         ctx.restore();
         skipDrawingEyebrows = true;
-    }
+}
 
-    if (inputCount === 2)
-    {
-        // left eye
-        //
+function drawLeftEye()
+{
         ctx.save();
         ctx.resetTransform();
         applyNoseClip();
@@ -239,12 +249,11 @@ function draw()
         ctx.fillStyle = colorCoords;
         ctx.fill();
         ctx.restore();
-    }
 
-    if (inputCount === 3)
-    {
-        // right eye
-        //
+}
+
+function drawRightEye()
+{
         ctx.save();
         ctx.resetTransform();
         applyNoseClip();
@@ -264,12 +273,11 @@ function draw()
         ctx.fillStyle = colorCoords;
         ctx.fill();
         ctx.restore();
-    }
 
-    if (inputCount === 4 && skipDrawingMouth < 2)
-    {
-        // mouth
-        //
+}
+
+function drawMouth()
+{
         ctx.save();
         ctx.resetTransform();
         applyNoseClip();
@@ -291,11 +299,10 @@ function draw()
         ctx.fill();
         ctx.restore();
         skipDrawingMouth += 1;
-    }
+}
 
-    if (inputCount === 4 && skipDrawingTeeth === false && skipDrawingMouth > 1)
-    {
-        // draw teeth
+function drawTeeth()
+{
         ctx.save();
         ctx.resetTransform();
 
@@ -338,9 +345,9 @@ function draw()
         }
         ctx.closePath();
         ctx.fillStyle = "white";
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = "gray";
-        ctx.stroke();
+        // ctx.lineWidth = 1;
+        // ctx.strokeStyle = "gray";
+        // ctx.stroke();
         ctx.fill();
 
         // lip line to make teeth look better
@@ -358,16 +365,8 @@ function draw()
         ctx.restore();
 
         skipDrawingTeeth = true;
-    }
-
-//    ctx.closePath();
-
-//    ctx.restore();
-   // ctx.fill();
-
-
-
 }
+
 
 function clear()
 {
